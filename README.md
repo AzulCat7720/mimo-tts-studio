@@ -2,7 +2,7 @@
 
 小米 **MiMo-V2.5-TTS** 系列的本地工作台：一个命令启动，浏览器里就能合成、试听、下载和复用参数。
 
-源码地址：<https://github.com/AzulCat7720/mimo-tts-studio>　·　无需安装、无需构建，clone 下来就能跑（见下方「获取项目」）。
+源码地址：<https://github.com/AzulCat7720/mimo-tts-studio>　·　无需安装，clone 下来就能跑（见下方「获取项目」）。
 
 - 三个模型全覆盖：**预置音色**（`mimo-v2.5-tts`）、**音色设计**（`mimo-v2.5-tts-voicedesign`）、**音色克隆**（`mimo-v2.5-tts-voiceclone`）
 - 9 个官方预置音色；自然语言「风格指令」+ 行内标签（情绪 / 方言 / 唱歌 / 叹气 / 停顿…）
@@ -16,8 +16,6 @@
 
 ## 获取项目
 
-本项目**不发布 Releases，也没有安装包**——仓库里的源码就是成品：零第三方依赖、没有构建步骤，取下来即可运行（不要去找 `.exe` 或 `tar.gz`，不存在也不需要）。
-
 ### 方式一：git clone（推荐，方便更新）
 
 ```bash
@@ -25,7 +23,7 @@ git clone https://github.com/AzulCat7720/mimo-tts-studio.git
 cd mimo-tts-studio
 ```
 
-以后更新到最新版：
+以后更新：
 
 ```bash
 cd mimo-tts-studio
