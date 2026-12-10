@@ -1,0 +1,17 @@
+{
+  "name": "mimo-tts-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MiMo-V2.5-TTS 本地工作台：预置音色 / 音色设计 / 音色克隆，带网页 GUI 与流式播放",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "mock": "node mock/mock-upstream.js",
+    "test": "node test/run.js"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "license": "MIT"
+}

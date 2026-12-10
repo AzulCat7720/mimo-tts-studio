@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MiMo TTS Studio · 小米 MiMo-V2.5 语音合成</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23ff7a45'/><text x='50' y='70' font-size='58' font-family='system-ui' font-weight='700' text-anchor='middle' fill='%23120c08'>M</text></svg>" />
+  <link rel="stylesheet" href="/static/styles.css?v=1.0.0" />
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12 15.5A3.5 3.5 0 1 0 12 8.5a3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.9 19.3a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.7 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.7 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.7h.01A1.7 1.7 0 0 0 10.04 3.14V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15.1 4.7a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.3 9v.01A1.7 1.7 0 0 0 20.86 10H21a2 2 0 1 1 0 4h-.09A1.7 1.7 0 0 0 19.4 15Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V5h6v2"/><path d="M6 7l1 13h10l1-13"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 20h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12"/><path d="m18 6-12 12"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 5v6h-6"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 5-4 14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 8v5"/><path d="M12 17h.01"/><path d="M10.3 3.9 2.5 18a2 2 0 0 0 1.7 3h15.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M4 10v4"/><path d="M8 6v12"/><path d="M12 3v18"/><path d="M16 7v10"/><path d="M20 10v4"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9"/><path d="m17 6 3 3"/></symbol>
+  </svg>
+
+  <div class="ambient" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">M</div>
+        <div class="brand-text">
+          <h1>MiMo TTS Studio</h1>
+          <p>小米 MiMo-V2.5 语音合成工作台</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="pill" id="apiStatus"><i class="dot"></i><span id="apiStatusText">检测中…</span></span>
+        <button class="btn ghost" id="settingsBtn" type="button">
+          <svg class="icon"><use href="#i-settings"/></svg>设置
+        </button>
+      </div>
+    </header>
+
+    <div class="banner hidden" id="keyBanner">
+      <svg class="icon"><use href="#i-key"/></svg>
+      <div class="banner-text">
+        <strong>还差一步：填入 MiMo API Key</strong>
+        <span>在 <a href="https://platform.xiaomimimo.com" target="_blank" rel="noreferrer">平台控制台</a> 创建 Key 后粘贴到设置里；Key 只保存在本机 <code>data/config.json</code>。</span>
+      </div>
+      <button class="btn small primary" id="bannerOpenSettings" type="button">去填写</button>
+      <button class="icon-btn" id="bannerClose" type="button" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+
+    <main class="workspace">
+      <!-- 左：模式与音色 -->
+      <section class="panel panel-controls">
+        <div class="tabs" id="modeTabs" role="tablist">
+          <button class="tab active" data-model="mimo-v2.5-tts" type="button">预置音色</button>
+          <button class="tab" data-model="mimo-v2.5-tts-voicedesign" type="button">音色设计</button>
+          <button class="tab" data-model="mimo-v2.5-tts-voiceclone" type="button">音色克隆</button>
+        </div>
+
+        <div class="pane" id="panePreset">
+          <div class="field">
+            <div class="field-head">
+              <label>选择音色</label>
+              <span class="muted">9 个预置音色</span>
+            </div>
+            <div class="voice-grid" id="voiceGrid"></div>
+          </div>
+          <div class="field">
+            <div class="field-head">
+              <label for="instruction">风格指令</label>
+              <span class="muted">可选 · 不会朗读</span>
+            </div>
+            <textarea id="instruction" rows="3" placeholder="例如：温柔、深情，语速稍慢，尾音轻轻收住。"></textarea>
+            <div class="chips" id="instructionChips"></div>
+          </div>
+        </div>
+
+        <div class="pane hidden" id="paneDesign">
+          <div class="field">
+            <div class="field-head">
+              <label for="designText">音色描述</label>
+              <span class="muted">1–4 句</span>
+            </div>
+            <textarea id="designText" rows="5" placeholder="例如：二十岁出头的年轻女性，音色清亮甜美，语速偏快，带着俏皮的笑意。"></textarea>
+            <div class="chips" id="designChips"></div>
+          </div>
+          <label class="switch row">
+            <input type="checkbox" id="optimizeToggle" />
+            <span class="track"></span>
+            <span class="switch-text">智能润色目标文本<em>可以留空正文，由模型补一段匹配的台词</em></span>
+          </label>
+          <p class="tips">写清楚「性别年龄 + 音色质感 + 情绪语气 + 语速节奏」效果最稳；避免互相矛盾的描述。</p>
+        </div>
+
+        <div class="pane hidden" id="paneClone">
+          <div class="field">
+            <div class="field-head">
+              <label>参考音频</label>
+              <span class="muted">mp3 / wav · 10–30 秒最佳</span>
+            </div>
+            <div class="dropzone" id="dropzone" tabindex="0" role="button">
+              <svg class="icon big"><use href="#i-upload"/></svg>
+              <strong>拖入音频，或点击选择</strong>
+              <span>也可以直接录一段 · 会自动转成 24kHz 单声道</span>
+              <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.m4a,.webm,.ogg" hidden />
+            </div>
+            <div class="record-row" id="recordRow">
+              <button class="btn ghost" id="recordBtn" type="button"><svg class="icon"><use href="#i-mic"/></svg><span>开始录音</span></button>
+              <span class="record-time hidden" id="recordTime">00:00</span>
+              <span class="muted" id="recordHint">使用麦克风现场录制</span>
+            </div>
+            <div class="trim-row hidden" id="trimRow">
+              <label>截取 <input type="number" id="trimStart" min="0" step="0.5" placeholder="0" />s – <input type="number" id="trimEnd" min="0" step="0.5" placeholder="结束" />s</label>
+              <button class="link-btn" id="retrimBtn" type="button">重新截取</button>
+            </div>
+            <div class="sample-current hidden" id="sampleCurrent"></div>
+            <div class="field" style="margin-top:14px">
+              <div class="field-head">
+                <label for="cloneInstruction">克隆后的语气</label>
+                <span class="muted">可选 · 不会朗读</span>
+              </div>
+              <textarea id="cloneInstruction" rows="2" placeholder="例如：温柔一些，语速稍慢，带一点笑意。"></textarea>
+              <div class="chips" id="cloneInstructionChips"></div>
+            </div>
+            <div class="field-head" style="margin-top:6px"><label>已保存的参考音频</label></div>
+            <div class="samples" id="sampleList"><span class="muted small">还没有参考音频</span></div>
+            <div class="clone-tips">
+              <strong>录音小贴士</strong>
+              <ul>
+                <li>清晰、单人、少背景声，10–30 秒最稳定</li>
+                <li>只能克隆你本人或已获得明确授权的声音</li>
+                <li>上传后会自动转成 24kHz 单声道，并按需截取</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 右：文本与结果 -->
+      <section class="panel panel-editor">
+        <div class="field-head">
+          <label for="text">合成文本<em class="muted">目标文字放这里，标签可以穿插</em></label>
+          <div class="field-tools">
+            <button class="link-btn" id="sampleTextBtn" type="button">插入示例</button>
+            <button class="link-btn" id="clearTextBtn" type="button">清空</button>
+          </div>
+        </div>
+        <div class="tagbar" id="tagbar"></div>
+        <textarea id="text" class="text-input" placeholder="在这里输入要朗读的文字……&#10;&#10;支持行内标签，例如：(温柔)晚上好。[停顿]今天想和你聊聊。"></textarea>
+        <div class="editor-foot">
+          <span id="charCount">0 字</span>
+          <span class="muted" id="segHint"></span>
+          <span class="grow"></span>
+          <span class="muted"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> 合成</span>
+        </div>
+
+        <div class="action-row">
+          <label class="switch">
+            <input type="checkbox" id="streamToggle" />
+            <span class="track"></span>
+            <span class="switch-text">流式播放</span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="cacheToggle" checked />
+            <span class="track"></span>
+            <span class="switch-text">复用缓存</span>
+          </label>
+          <select id="formatSelect" aria-label="输出格式">
+            <option value="wav">WAV · 无损</option>
+            <option value="mp3">MP3 · 体积小</option>
+          </select>
+          <span class="grow"></span>
+          <button class="btn primary" id="generateBtn" type="button">
+            <span class="spinner hidden" id="genSpinner"></span>
+            <svg class="icon" id="genIcon"><use href="#i-wave"/></svg>
+            <span id="genLabel">生成语音</span>
+          </button>
+        </div>
+
+        <div class="result-card" id="resultCard">
+          <div class="result-top">
+            <div class="result-title">
+              <span class="result-voice" id="resultVoice">等待生成</span>
+              <span class="badge hidden" id="resultBadge"></span>
+            </div>
+            <div class="result-meta" id="resultMeta">参数就绪后点「生成语音」</div>
+          </div>
+          <div class="wave-wrap">
+            <canvas id="waveform"></canvas>
+            <div class="wave-live hidden" id="waveLive"><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+          <audio id="player" class="hidden" controls preload="metadata"></audio>
+          <div class="result-actions">
+            <a class="btn ghost disabled" id="downloadBtn" download><svg class="icon"><use href="#i-download"/></svg>下载</a>
+            <button class="btn ghost" id="showJsonBtn" type="button" disabled><svg class="icon"><use href="#i-code"/></svg>请求 JSON</button>
+            <button class="btn ghost" id="copyTextBtn" type="button"><svg class="icon"><use href="#i-copy"/></svg>复制文本</button>
+            <span class="grow"></span>
+            <span class="muted small" id="saveHint"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="panel panel-history">
+      <div class="section-head">
+        <h2><svg class="icon"><use href="#i-refresh"/></svg>生成记录<span class="count" id="historyCount">0</span></h2>
+        <button class="link-btn danger" id="clearHistoryBtn" type="button">清空全部</button>
+      </div>
+      <div class="history-list" id="historyList">
+        <div class="empty-state">生成的音频会自动存在本机，点一下就能重播或载入参数。</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>音频保存在本机 <code>data/audio/</code>，Key 不会离开这台机器。</span>
+      <span class="muted">接口文档：<a href="https://platform.xiaomimimo.com" target="_blank" rel="noreferrer">小米 MiMo 开放平台</a></span>
+    </footer>
+  </div>
+
+  <!-- 设置 -->
+  <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="settingsTitle">连接设置</h3>
+        <button class="icon-btn" data-close="settingsModal" type="button" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <label class="field">
+          <span class="field-head"><label for="apiKeyInput">API Key</label><span class="muted" id="keyState">未配置</span></span>
+          <input type="password" id="apiKeyInput" placeholder="粘贴 MiMo API Key" autocomplete="off" spellcheck="false" />
+          <span class="hint">留空表示保持当前 Key 不变。保存后写入本机 <code>data/config.json</code>（权限 600）。</span>
+        </label>
+        <label class="field">
+          <span class="field-head"><label for="baseUrlInput">接口地址</label></span>
+          <input type="url" id="baseUrlInput" placeholder="https://api.xiaomimimo.com/v1" spellcheck="false" />
+          <span class="hint">普通开放平台用默认地址；Token Plan 中国区可填 <code>https://token-plan-cn.xiaomimimo.com/v1</code></span>
+        </label>
+        <div class="verify-row">
+          <button class="btn ghost" id="verifyBtn" type="button"><svg class="icon"><use href="#i-check"/></svg>验证连接</button>
+          <span class="muted small" id="verifyResult">会真实调用一次很短的自检语音</span>
+        </div>
+        <div class="capabilities" id="capabilities"></div>
+      </div>
+      <div class="modal-foot">
+        <button class="link-btn danger" id="clearKeyBtn" type="button">清除本地 Key</button>
+        <span class="grow"></span>
+        <button class="btn ghost" data-close="settingsModal" type="button">取消</button>
+        <button class="btn primary" id="saveSettingsBtn" type="button">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 请求 JSON -->
+  <div class="modal-backdrop hidden" id="jsonModal" role="dialog" aria-modal="true" aria-labelledby="jsonTitle">
+    <div class="modal wide">
+      <div class="modal-head">
+        <h3 id="jsonTitle">请求 JSON</h3>
+        <button class="icon-btn" data-close="jsonModal" type="button" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <p class="hint">这是发给 <code>/chat/completions</code> 的请求体（不含 Key；参考音频已省略为占位）。</p>
+        <pre id="jsonBody" class="code-block"></pre>
+      </div>
+      <div class="modal-foot">
+        <span class="grow"></span>
+        <button class="btn ghost" id="copyJsonBtn" type="button"><svg class="icon"><use href="#i-copy"/></svg>复制</button>
+        <button class="btn primary" data-close="jsonModal" type="button">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <script type="module" src="/static/app.js?v=1.0.0"></script>
+</body>
+</html>
