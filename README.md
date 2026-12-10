@@ -2,6 +2,8 @@
 
 小米 **MiMo-V2.5-TTS** 系列的本地工作台：一个命令启动，浏览器里就能合成、试听、下载和复用参数。
 
+源码地址：<https://github.com/AzulCat7720/mimo-tts-studio>　·　无需安装、无需构建，clone 下来就能跑（见下方「获取项目」）。
+
 - 三个模型全覆盖：**预置音色**（`mimo-v2.5-tts`）、**音色设计**（`mimo-v2.5-tts-voicedesign`）、**音色克隆**（`mimo-v2.5-tts-voiceclone`）
 - 9 个官方预置音色；自然语言「风格指令」+ 行内标签（情绪 / 方言 / 唱歌 / 叹气 / 停顿…）
 - **流式播放**：边生成边出声（pcm16 → Web Audio 直接排队播放）
@@ -12,16 +14,60 @@
 
 ![主界面](docs/preview.png)
 
-## 快速开始
+## 获取项目
 
-环境要求：**Node.js 18+**（无需 `npm install`，零第三方依赖）；可选 **ffmpeg**（MP3 导出、参考音频处理、长文本拼接需要，多数系统自带或一条命令可装）。
+本项目**不发布 Releases，也没有安装包**——仓库里的源码就是成品：零第三方依赖、没有构建步骤，取下来即可运行（不要去找 `.exe` 或 `tar.gz`，不存在也不需要）。
+
+### 方式一：git clone（推荐，方便更新）
+
+```bash
+git clone https://github.com/AzulCat7720/mimo-tts-studio.git
+cd mimo-tts-studio
+```
+
+以后更新到最新版：
 
 ```bash
 cd mimo-tts-studio
-./start.sh            # 或：npm start
+git pull
 ```
 
-打开 <http://127.0.0.1:7788>，点右上角「设置」填入 API Key 即可。
+### 方式二：下载 ZIP
+
+在仓库页面下载后解压使用。
+
+## 快速开始
+
+### 第 1 步：准备环境
+
+| 依赖 | 是否必须 | 说明 |
+| --- | --- | --- |
+| Node.js **18.17+** | 必须 | `node -v` 查看版本；**不需要 `npm install`** |
+| ffmpeg | 可选 | MP3 导出、参考音频转码、长文本分段拼接才用得到 |
+
+没装 Node.js 的话去 <https://nodejs.org/> 下 LTS 版即可。
+
+### 第 2 步：启动
+
+macOS / Linux：
+
+```bash
+cd mimo-tts-studio
+./start.sh            # 等价于 npm start，会顺带打开浏览器
+```
+
+Windows（PowerShell 或 cmd，没有 bash 时用这个）：
+
+```bat
+cd mimo-tts-studio
+npm start
+```
+
+`start.sh` 会自动探测端口并尝试打开浏览器；`npm start` 不会自动打开，自己访问 <http://127.0.0.1:7788> 即可。终端出现「MiMo TTS Studio 运行中」就说明起来了。
+
+### 第 3 步：填入 API Key
+
+点页面右上角 **设置** → 粘贴 Key → **保存** → 点 **验证连接** 确认能用。Key 只写在你这台机器的 `data/config.json`（权限 600），浏览器里始终只显示掩码。
 
 换端口：
 
@@ -29,7 +75,9 @@ cd mimo-tts-studio
 PORT=8899 npm start
 ```
 
-## 获取并配置 API Key
+## 配置 API Key（详细）
+
+「快速开始」第 3 步的展开：Key 从哪里申请、两种填法怎么选。
 
 1. 打开 [小米 MiMo 开放平台](https://platform.xiaomimimo.com)，在控制台创建 API Key（当前限时免费）。
 2. 两种填法，任选其一：
@@ -147,11 +195,16 @@ mimo-tts-studio/
 │   ├── wav.js        # PCM → WAV、WAV 时长
 │   └── store.js      # 历史、缓存、参考音频
 ├── public/           # 无构建步骤的前端（HTML + CSS + 原生 JS）
+├── docs/             # README 中的界面截图
 ├── mock/             # 本地假上游，离线自测用
 ├── test/run.js       # 端到端测试
 ├── tools/            # 开发时用 Firefox BiDi 截图/走查
-├── start.sh
-└── data/             # 运行时生成：音频、历史、配置、参考音频（已 gitignore）
+├── data/             # 运行时生成：音频、历史、配置、参考音频（已 gitignore）
+├── start.sh          # 一键启动，自动打开浏览器
+├── package.json
+├── .env.example      # 环境变量模板，复制成 .env 填 Key
+├── .gitignore
+└── LICENSE
 ```
 
 ## 接口参考
