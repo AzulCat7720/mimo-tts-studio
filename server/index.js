@@ -261,9 +261,12 @@ export function splitText(text, max = LIMITS.segmentChars) {
 }
 
 function parseDataUrl(dataUrl) {
-  const m = /^data:([^;,]+);base64,(.*)$/s.exec(String(dataUrl || ''));
+  // 浏览器录音生成的数据 URL 可能带参数，例如 data:audio/webm;codecs=opus;base64,...
+  const m = /^data:([^,]+?);base64,(.*)$/s.exec(String(dataUrl || ''));
   if (!m) throw new MiMoError('参考音频格式不正确（需要 data URL）', { status: 400, code: 'bad_sample' });
-  return { mime: m[1].toLowerCase(), buffer: Buffer.from(m[2], 'base64') };
+  const mime = m[1].split(';')[0].trim().toLowerCase();
+  if (!mime) throw new MiMoError('参考音频格式不正确（需要 data URL）', { status: 400, code: 'bad_sample' });
+  return { mime, buffer: Buffer.from(m[2], 'base64') };
 }
 
 function extFromMime(mime) {
