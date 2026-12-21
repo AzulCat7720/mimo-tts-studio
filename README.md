@@ -32,7 +32,7 @@ PORT=8899 npm start
 ## 获取并配置 API Key
 
 1. 打开 [小米 MiMo 开放平台](https://platform.xiaomimimo.com)，在控制台创建 API Key（当前限时免费）。
-2. 两种填法，任选其一：
+2. 三种填法，任选其一：
    - **网页里填**：右上角「设置」→ 粘贴 Key → 保存。会写到 `data/config.json`（权限 600），支持「验证连接」。
    - **环境变量 / .env**：复制 `.env.example` 为 `.env`，填 `MIMO_API_KEY=...`。
    - **~/data/config.json**：`"apiKey": "你的API Key"`。
